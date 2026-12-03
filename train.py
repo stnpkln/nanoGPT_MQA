@@ -103,6 +103,17 @@ else:
     master_process = True
     seed_offset = 0
     ddp_world_size = 1
+
+    # Set the current CUDA device according to the configuration
+    if device.startswith('cuda'):
+        cuda_device = torch.device(device)
+        torch.cuda.set_device(
+            cuda_device.index if cuda_device.index is not None else 0
+        )
+        print(f"Configured device: {device}")
+        print(f"Current CUDA device: {torch.cuda.current_device()}")
+        print(f"GPU: {torch.cuda.get_device_name()}")
+
 tokens_per_iter = gradient_accumulation_steps * ddp_world_size * batch_size * block_size
 print(f"tokens per iteration will be: {tokens_per_iter:,}")
 
