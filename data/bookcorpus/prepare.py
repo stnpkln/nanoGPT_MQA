@@ -47,8 +47,8 @@ def encode(dataset, output_file, batch_size=1000):
     print(f"Saved {output_file}: {total_tokens} tokens")
 
 
-encode(train, os.path.join(dataset_folder, "bookcorpus_train.bin"))
-encode(val, os.path.join(dataset_folder, "bookcorpus_val.bin"))
-encode(test, os.path.join(dataset_folder, "bookcorpus_test.bin"))
+encode(train, os.path.join(dataset_folder, "train.bin"))
+encode(val, os.path.join(dataset_folder, "val.bin"))
+encode(test, os.path.join(dataset_folder, "test.bin"))
 
 print("Bookcorpus encoding done and saved.")

@@ -25,8 +25,8 @@ train_ids = encode("train")
 val_ids = encode("validation")
 test_ids = encode("test")
 
-train_ids.tofile(os.path.join(dataset_folder, "wikitext2_train.bin"))
-val_ids.tofile(os.path.join(dataset_folder, "wikitext2_val.bin"))
-test_ids.tofile(os.path.join(dataset_folder, "wikitext2_test.bin"))
+train_ids.tofile(os.path.join(dataset_folder, "train.bin"))
+val_ids.tofile(os.path.join(dataset_folder, "val.bin"))
+test_ids.tofile(os.path.join(dataset_folder, "test.bin"))
 
 print("Wikitext2 encoding done and saved.")
